@@ -1,0 +1,32 @@
+name: 검수 요청
+description: 앱 URL을 남기면 십살검수 대상 후보로 봅니다. 공개 이슈이므로 개인정보·실계정·결제 정보는 적지 마세요.
+title: "[검수 요청] "
+labels: ["audit-request"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 앱 URL
+      description: 로그인 없이 열 수 있는 주소가 가장 좋습니다.
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: input
+    id: task
+    attributes:
+      label: 처음 온 사람이 끝내야 하는 일 한 가지
+      placeholder: 예) 모임 만들고 정산 결과 공유하기
+    validations:
+      required: true
+  - type: textarea
+    id: worry
+    attributes:
+      label: 제일 걱정되는 부분
+      placeholder: 예) 공유 링크 권한, 로그인 흐름, 결제 직전 이탈
+  - type: checkboxes
+    id: public
+    attributes:
+      label: 공개 여부
+      options:
+        - label: 검수 결과를 익명으로 공개해도 됩니다
+        - label: 비공개로 받고 싶습니다 (메일로 연락 주세요)
